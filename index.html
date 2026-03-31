@@ -45,25 +45,30 @@
         .animate-message {
             animation: messagePop 0.3s ease-out forwards;
         }
+        
+        /* Prevent scroll when touching canvas */
+        #game-canvas {
+            touch-action: none;
+        }
     </style>
 </head>
-<body class="h-screen w-screen overflow-hidden antialiased selection:bg-black selection:text-white bg-stone-950 text-slate-200">
+<body class="h-screen w-screen overflow-hidden antialiased selection:bg-black selection:text-white bg-stone-50 text-slate-800">
 
     <!-- Background Ambient Blurs -->
     <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full blur-[100px] bg-blue-800/50"></div>
-        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full blur-[120px] bg-blue-800/40"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full blur-[100px] bg-neutral-200/50"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full blur-[120px] bg-neutral-200/40"></div>
     </div>
 
     <!-- Main Full-Screen Framing Container -->
-    <div class="absolute inset-0 lg:inset-6 z-10 backdrop-blur-xl lg:border lg:shadow-lg lg:rounded-[2.5rem] flex flex-col lg:flex-row overflow-hidden bg-black/40 border-blue-800">
+    <div class="absolute inset-0 lg:inset-6 z-10 backdrop-blur-xl lg:border lg:shadow-lg lg:rounded-[2.5rem] flex flex-col lg:flex-row overflow-hidden bg-white/40 border-neutral-200">
         
         <!-- Left Sidebar: Onboarding Navigation -->
-        <aside class="w-full lg:w-96 flex-shrink-0 lg:border-r border-b lg:border-b-0 p-8 lg:p-12 flex flex-col justify-between z-20 bg-black/50 border-blue-800">
+        <aside class="w-full lg:w-96 flex-shrink-0 lg:border-r border-b lg:border-b-0 p-8 lg:p-12 flex flex-col justify-between z-20 bg-white/50 border-neutral-200">
             <div class="">
                 <!-- Logo / Initials -->
-                <div class="font-normal tracking-tight text-2xl mb-10 flex items-center gap-3 text-white">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-xl shadow-lg bg-white text-black shadow-white/10">
+                <div class="font-normal tracking-tight text-2xl mb-10 flex items-center gap-3 text-black">
+                    <div class="w-10 h-10 flex items-center justify-center rounded-xl shadow-lg bg-black text-white shadow-black/10">
                         MA
                     </div>
                     <span>Portfolio</span>
@@ -71,63 +76,69 @@
 
                 <!-- Nav Links -->
                 <nav class="space-y-1 hidden lg:block overflow-y-auto no-scrollbar max-h-[50vh]">
-                    <a href="#intro" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-black/60 hover:text-white text-blue-400">
-                        <div class="flex group-hover:border-black/20 transition-colors w-10 h-10 border rounded-xl shadow-sm items-center justify-center bg-black border-blue-800">
+                    <a href="#intro" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-white/60 hover:text-black text-neutral-600">
+                        <div class="flex group-hover:border-black/20 transition-colors w-10 h-10 border rounded-xl shadow-sm items-center justify-center bg-white border-neutral-200">
                             <iconify-icon icon="solar:user-circle-linear" stroke-width="1.5" class="text-xl"></iconify-icon>
                         </div>
                         <span class="font-normal tracking-tight text-base">Introduction</span>
                     </a>
-                    <a href="#chat" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-black/60 hover:text-white text-blue-400">
-                        <div class="flex group-hover:border-black/20 transition-colors w-10 h-10 border rounded-xl shadow-sm items-center justify-center bg-black border-blue-800">
+                    <a href="#chat" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-white/60 hover:text-black text-neutral-600">
+                        <div class="flex group-hover:border-black/20 transition-colors w-10 h-10 border rounded-xl shadow-sm items-center justify-center bg-white border-neutral-200">
                             <iconify-icon icon="solar:chat-round-line-linear" stroke-width="1.5" class="text-xl"></iconify-icon>
                         </div>
                         <span class="font-normal tracking-tight text-base">AI Assistant</span>
                     </a>
-                    <a href="#faq" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-black/60 hover:text-white text-blue-400">
-                        <div class="flex group-hover:border-black/20 transition-colors w-10 h-10 border rounded-xl shadow-sm items-center justify-center bg-black border-blue-800">
+                    <a href="#faq" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-white/60 hover:text-black text-neutral-600">
+                        <div class="flex group-hover:border-black/20 transition-colors w-10 h-10 border rounded-xl shadow-sm items-center justify-center bg-white border-neutral-200">
                             <iconify-icon icon="solar:question-circle-linear" stroke-width="1.5" class="text-xl"></iconify-icon>
                         </div>
                         <span class="font-normal tracking-tight text-base">FAQ</span>
                     </a>
-                    <a href="#education" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-black/60 hover:text-white text-blue-400">
-                        <div class="flex group-hover:border-black/20 transition-colors w-10 h-10 border rounded-xl shadow-sm items-center justify-center bg-black border-blue-800">
+                    <a href="#education" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-white/60 hover:text-black text-neutral-600">
+                        <div class="flex group-hover:border-black/20 transition-colors w-10 h-10 border rounded-xl shadow-sm items-center justify-center bg-white border-neutral-200">
                             <iconify-icon icon="solar:diploma-linear" stroke-width="1.5" class="text-xl"></iconify-icon>
                         </div>
                         <span class="font-normal tracking-tight text-base">Education</span>
                     </a>
-                    <a href="#experience" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-black/60 hover:text-white text-blue-400">
-                        <div class="flex group-hover:border-black/20 transition-colors w-10 h-10 border rounded-xl shadow-sm items-center justify-center bg-black border-blue-800">
+                    <a href="#experience" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-white/60 hover:text-black text-neutral-600">
+                        <div class="flex group-hover:border-black/20 transition-colors w-10 h-10 border rounded-xl shadow-sm items-center justify-center bg-white border-neutral-200">
                             <iconify-icon icon="solar:briefcase-linear" stroke-width="1.5" class="text-xl"></iconify-icon>
                         </div>
                         <span class="font-normal tracking-tight text-base">Experience</span>
                     </a>
-                    <a href="#skills" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-black/60 hover:text-white text-blue-400">
-                        <div class="w-10 h-10 rounded-xl border flex items-center justify-center shadow-sm group-hover:border-black/20 transition-colors bg-black border-blue-800">
+                    <a href="#skills" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-white/60 hover:text-black text-neutral-600">
+                        <div class="w-10 h-10 rounded-xl border flex items-center justify-center shadow-sm group-hover:border-black/20 transition-colors bg-white border-neutral-200">
                             <iconify-icon icon="solar:layers-linear" stroke-width="1.5" class="text-xl"></iconify-icon>
                         </div>
                         <span class="font-normal tracking-tight text-base">Technical Skills</span>
                     </a>
-                    <a href="#contact" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-black/60 hover:text-white text-blue-400">
-                        <div class="w-10 h-10 rounded-xl border flex items-center justify-center shadow-sm group-hover:border-black/20 transition-colors bg-black border-blue-800">
+                    <a href="#contact" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-white/60 hover:text-black text-neutral-600">
+                        <div class="w-10 h-10 rounded-xl border flex items-center justify-center shadow-sm group-hover:border-black/20 transition-colors bg-white border-neutral-200">
                             <iconify-icon icon="solar:send-square-linear" stroke-width="1.5" class="text-xl"></iconify-icon>
                         </div>
                         <span class="font-normal tracking-tight text-base">Contact</span>
+                    </a>
+                    <a href="#game" class="flex items-center gap-4 p-3 rounded-2xl transition-colors group hover:bg-white/60 hover:text-black text-neutral-600">
+                        <div class="w-10 h-10 rounded-xl border flex items-center justify-center shadow-sm group-hover:border-black/20 transition-colors bg-white border-neutral-200">
+                            <iconify-icon icon="solar:gamepad-linear" stroke-width="1.5" class="text-xl"></iconify-icon>
+                        </div>
+                        <span class="font-normal tracking-tight text-base">Take a Break</span>
                     </a>
                 </nav>
             </div>
 
             <!-- Profile Info Footer -->
-            <div class="mt-8 lg:mt-0 pt-8 border-t border-blue-800">
-                <h3 class="text-xl font-normal tracking-tight mb-1 text-white">Muntaha Ateeq</h3>
-                <p class="text-sm mb-6 text-blue-500">Fulbright Scholar &amp; Researcher</p>
+            <div class="mt-8 lg:mt-0 pt-8 border-t border-neutral-200">
+                <h3 class="text-xl font-normal tracking-tight mb-1 text-black">Muntaha Ateeq</h3>
+                <p class="text-sm mb-6 text-neutral-500">Fulbright Scholar &amp; Researcher</p>
                 
-                <div class="space-y-3 text-xs text-blue-400">
+                <div class="space-y-3 text-xs text-neutral-600">
                     <div class="flex items-center gap-2">
-                        <iconify-icon icon="solar:map-point-linear" stroke-width="1.5" class="text-base text-blue-600"></iconify-icon>
+                        <iconify-icon icon="solar:map-point-linear" stroke-width="1.5" class="text-base text-neutral-400"></iconify-icon>
                         Ames, Iowa
                     </div>
                     <div class="flex items-center gap-2">
-                        <iconify-icon icon="solar:letter-linear" stroke-width="1.5" class="text-base text-blue-600"></iconify-icon>
+                        <iconify-icon icon="solar:letter-linear" stroke-width="1.5" class="text-base text-neutral-400"></iconify-icon>
                         mateeq@iastate.edu
                     </div>
                 </div>
@@ -140,16 +151,16 @@
             <!-- Intro Section -->
             <section id="intro" class="w-full min-h-full flex flex-col justify-center snap-start p-8 lg:p-24 relative">
                 <div class="max-w-4xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-normal mb-8 backdrop-blur-sm shadow-sm bg-black/60 border-blue-800 text-blue-400">
-                        <span class="w-2 h-2 rounded-full animate-pulse bg-white"></span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-normal mb-8 backdrop-blur-sm shadow-sm bg-white/60 border-neutral-200 text-neutral-600">
+                        <span class="w-2 h-2 rounded-full animate-pulse bg-black"></span>
                         Available for research collaborations
                     </div>
                     
-                    <h1 class="text-5xl lg:text-6xl font-normal tracking-tight mb-8 leading-[1.15] text-white">
+                    <h1 class="text-5xl lg:text-6xl font-normal tracking-tight mb-8 leading-[1.15] text-black">
                         <span class="animate-word" style="animation-delay: 0.1s">Developing</span>
                         <span class="animate-word" style="animation-delay: 0.2s">data-driven</span>
-                        <span class="animate-word text-blue-600" style="animation-delay: 0.3s;">climate</span>
-                        <span class="animate-word text-blue-600" style="animation-delay: 0.4s;">resilience</span>
+                        <span class="animate-word text-neutral-400" style="animation-delay: 0.3s;">climate</span>
+                        <span class="animate-word text-neutral-400" style="animation-delay: 0.4s;">resilience</span>
                         <span class="animate-word" style="animation-delay: 0.5s">frameworks</span>
                         <span class="animate-word" style="animation-delay: 0.6s">through</span>
                         <span class="animate-word" style="animation-delay: 0.7s">scalable</span>
@@ -157,16 +168,16 @@
                         <span class="animate-word" style="animation-delay: 0.9s">modeling.</span>
                     </h1>
                     
-                    <h2 class="text-2xl lg:text-3xl font-normal tracking-tight leading-relaxed max-w-2xl mb-12 text-blue-500">
+                    <h2 class="text-2xl lg:text-3xl font-normal tracking-tight leading-relaxed max-w-2xl mb-12 text-neutral-500">
                         Specializing in watershed and erosion modeling using physically based models and high-performance computing to guide policy applications.
                     </h2>
 
                     <div class="flex flex-wrap gap-4">
-                        <a href="#chat" class="px-8 py-4 rounded-full text-sm transition-all shadow-lg flex items-center gap-2 bg-white text-black shadow-white/10 hover:bg-blue-200">
+                        <a href="#chat" class="px-8 py-4 rounded-full text-sm transition-all shadow-lg flex items-center gap-2 bg-black text-white shadow-black/10 hover:bg-neutral-800">
                             Ask AI Assistant
                             <iconify-icon icon="solar:chat-round-line-linear" stroke-width="1.5"></iconify-icon>
                         </a>
-                        <a href="#contact" class="backdrop-blur-md border px-8 py-4 rounded-full text-sm transition-all shadow-sm flex items-center gap-2 bg-black/60 text-white hover:bg-black border-blue-800">
+                        <a href="#contact" class="backdrop-blur-md border px-8 py-4 rounded-full text-sm transition-all shadow-sm flex items-center gap-2 bg-white/60 text-black hover:bg-white border-neutral-200">
                             Get in Touch
                             <iconify-icon icon="solar:arrow-right-linear" stroke-width="1.5"></iconify-icon>
                         </a>
@@ -175,25 +186,25 @@
             </section>
 
             <!-- AI Chat Interface -->
-            <section id="chat" class="w-full min-h-full flex flex-col justify-center snap-start p-8 lg:p-24 border-t border-blue-800/50">
+            <section id="chat" class="w-full min-h-full flex flex-col justify-center snap-start p-8 lg:p-24 border-t border-neutral-200/50">
                 <div class="max-w-3xl w-full mx-auto">
-                    <h2 class="text-4xl lg:text-5xl font-normal tracking-tight mb-8 text-white">AI Assistant</h2>
-                    <div class="backdrop-blur-md border rounded-[2rem] overflow-hidden flex flex-col h-[600px] shadow-lg bg-black/50 border-blue-800 shadow-blue-900/10">
+                    <h2 class="text-4xl lg:text-5xl font-normal tracking-tight mb-8 text-black">AI Assistant</h2>
+                    <div class="backdrop-blur-md border rounded-[2rem] overflow-hidden flex flex-col h-[600px] shadow-lg bg-white/50 border-neutral-200 shadow-neutral-100/10">
                         
                         <!-- Header -->
-                        <div class="p-6 border-b flex items-center gap-4 border-blue-800/50 bg-black/40">
-                            <div class="w-10 h-10 rounded-full flex items-center justify-center font-normal tracking-tight bg-white text-black">AI</div>
+                        <div class="p-6 border-b flex items-center gap-4 border-neutral-200/50 bg-white/40">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center font-normal tracking-tight bg-black text-white">AI</div>
                             <div>
-                                <h3 class="text-lg font-normal tracking-tight text-white">Portfolio Assistant</h3>
-                                <p class="text-xs text-blue-500">Ask about my experience, skills, or research</p>
+                                <h3 class="text-lg font-normal tracking-tight text-black">Portfolio Assistant</h3>
+                                <p class="text-xs text-neutral-500">Ask about my experience, skills, or research</p>
                             </div>
                         </div>
                         
                         <!-- Messages Area -->
                         <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-6 no-scrollbar scroll-smooth">
                             <div class="flex gap-4 max-w-[85%] animate-message">
-                                <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-xs bg-white text-black">AI</div>
-                                <div class="border rounded-2xl rounded-tl-sm p-4 text-sm leading-relaxed bg-black/60 border-blue-800 text-blue-100">
+                                <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-xs bg-black text-white">AI</div>
+                                <div class="border rounded-2xl rounded-tl-sm p-4 text-sm leading-relaxed bg-white/60 border-neutral-200 text-neutral-900">
                                     Hello! I'm an AI assistant trained on Muntaha's portfolio. What would you like to know about her background or projects?
                                 </div>
                             </div>
@@ -202,19 +213,19 @@
                         <!-- Typing Indicator -->
                         <div id="typing-indicator" class="hidden p-6 pt-0">
                             <div class="flex gap-4 max-w-[85%] items-center animate-message">
-                                <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-xs bg-white text-black">AI</div>
-                                <div class="border rounded-2xl rounded-tl-sm px-4 py-3 flex gap-1 items-center h-10 bg-black/60 border-blue-800 text-blue-100">
-                                    <span class="w-1.5 h-1.5 rounded-full animate-bounce bg-blue-400"></span>
-                                    <span class="w-1.5 h-1.5 rounded-full animate-bounce bg-blue-400" style="animation-delay: 0.1s;"></span>
-                                    <span class="w-1.5 h-1.5 rounded-full animate-bounce bg-blue-400" style="animation-delay: 0.2s;"></span>
+                                <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-xs bg-black text-white">AI</div>
+                                <div class="border rounded-2xl rounded-tl-sm px-4 py-3 flex gap-1 items-center h-10 bg-white/60 border-neutral-200 text-neutral-900">
+                                    <span class="w-1.5 h-1.5 rounded-full animate-bounce bg-neutral-600"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full animate-bounce bg-neutral-600" style="animation-delay: 0.1s;"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full animate-bounce bg-neutral-600" style="animation-delay: 0.2s;"></span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Input Area -->
-                        <form id="chat-form" class="p-4 border-t flex gap-3 relative items-end border-blue-800/50 bg-black/40">
-                            <textarea id="chat-input" rows="1" class="flex-1 border rounded-xl px-4 py-3 text-sm placeholder-blue-700 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all resize-none max-h-32 overflow-y-auto no-scrollbar bg-black/60 border-blue-800 text-white" placeholder="Type your question here..."></textarea>
-                            <button type="submit" id="chat-submit" disabled="" class="p-3 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center h-[46px] w-[46px] flex-shrink-0 bg-white text-black hover:bg-blue-200">
+                        <form id="chat-form" class="p-4 border-t flex gap-3 relative items-end border-neutral-200/50 bg-white/40">
+                            <textarea id="chat-input" rows="1" class="flex-1 border rounded-xl px-4 py-3 text-sm placeholder-neutral-700 focus:outline-none focus:border-neutral-400 focus:ring-1 focus:ring-neutral-400 transition-all resize-none max-h-32 overflow-y-auto no-scrollbar bg-white/60 border-neutral-200 text-black" placeholder="Type your question here..."></textarea>
+                            <button type="submit" id="chat-submit" disabled="" class="p-3 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center h-[46px] w-[46px] flex-shrink-0 bg-black text-white hover:bg-neutral-800">
                                 <iconify-icon icon="solar:plain-2-linear" stroke-width="1.5" class="text-xl"></iconify-icon>
                             </button>
                         </form>
@@ -224,433 +235,13 @@
             </section>
 
             <!-- Q&A Section -->
-            <section id="faq" class="w-full min-h-full flex flex-col justify-center snap-start p-8 lg:p-24 border-t border-blue-800/50">
+            <section id="faq" class="w-full min-h-full flex flex-col justify-center snap-start p-8 lg:p-24 border-t border-neutral-200/50">
                 <div class="max-w-3xl w-full mx-auto">
-                    <h2 class="text-4xl lg:text-5xl font-normal tracking-tight mb-12 text-white">Frequently Asked Questions</h2>
-                    <div class="space-y-2 border-t border-blue-800/50">
+                    <h2 class="text-4xl lg:text-5xl font-normal tracking-tight mb-12 text-black">Frequently Asked Questions</h2>
+                    <div class="space-y-2 border-t border-neutral-200/50">
                         
                         <!-- FAQ Items -->
-                        <div class="border-b group faq-item border-blue-800/50">
-                            <button class="faq-button w-full py-6 flex justify-between items-center text-left transition-colors focus:outline-none text-white hover:text-blue-300">
+                        <div class="border-b group faq-item border-neutral-200/50">
+                            <button class="faq-button w-full py-6 flex justify-between items-center text-left transition-colors focus:outline-none text-black hover:text-neutral-700">
                                 <span class="text-lg font-normal tracking-tight pr-4">What services or collaborations are you available for?</span>
-                                <iconify-icon icon="solar:alt-arrow-down-linear" class="faq-icon text-xl transition-transform duration-300 flex-shrink-0 text-blue-600"></iconify-icon>
-                            </button>
-                            <div class="faq-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
-                                <p class="pb-6 text-sm leading-relaxed text-blue-400">
-                                    I am currently available for research collaborations focused on watershed modeling, erosion assessment, and applying high-performance computing to hydrologic problems. I'm also open to consulting on data-driven climate resilience frameworks.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="border-b group faq-item border-blue-800/50">
-                            <button class="faq-button w-full py-6 flex justify-between items-center text-left transition-colors focus:outline-none text-white hover:text-blue-300">
-                                <span class="text-lg font-normal tracking-tight pr-4">How many years of professional experience do you have?</span>
-                                <iconify-icon icon="solar:alt-arrow-down-linear" class="faq-icon text-xl transition-transform duration-300 flex-shrink-0 text-blue-600"></iconify-icon>
-                            </button>
-                            <div class="faq-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
-                                <p class="pb-6 text-sm leading-relaxed text-blue-400">
-                                    I have over 5 years of professional consulting experience as a Hydrologic and Hydraulic Engineer, working with firms like EA Consulting and MM Pakistan before pursuing my Ph.D.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="border-b group faq-item border-blue-800/50">
-                            <button class="faq-button w-full py-6 flex justify-between items-center text-left transition-colors focus:outline-none text-white hover:text-blue-300">
-                                <span class="text-lg font-normal tracking-tight pr-4">What are the primary technologies and tools you use?</span>
-                                <iconify-icon icon="solar:alt-arrow-down-linear" class="faq-icon text-xl transition-transform duration-300 flex-shrink-0 text-blue-600"></iconify-icon>
-                            </button>
-                            <div class="faq-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
-                                <p class="pb-6 text-sm leading-relaxed text-blue-400">
-                                    My technical arsenal includes modeling tools (WEPP, SWAT+, HEC-RAS, HEC-HMS), programming languages (Python, R), and spatial analysis software (ArcGIS Pro, QGIS, Google Earth Engine).
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="border-b group faq-item border-blue-800/50">
-                            <button class="faq-button w-full py-6 flex justify-between items-center text-left transition-colors focus:outline-none text-white hover:text-blue-300">
-                                <span class="text-lg font-normal tracking-tight pr-4">What industries have you primarily worked in?</span>
-                                <iconify-icon icon="solar:alt-arrow-down-linear" class="faq-icon text-xl transition-transform duration-300 flex-shrink-0 text-blue-600"></iconify-icon>
-                            </button>
-                            <div class="faq-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
-                                <p class="pb-6 text-sm leading-relaxed text-blue-400">
-                                    I have worked in academia, civil infrastructure consulting, and agricultural/biosystems engineering. My projects span urban water infrastructure, national-scale agricultural modeling, and climate resilience planning.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="border-b group faq-item border-blue-800/50">
-                            <button class="faq-button w-full py-6 flex justify-between items-center text-left transition-colors focus:outline-none text-white hover:text-blue-300">
-                                <span class="text-lg font-normal tracking-tight pr-4">What is your project approach or workflow?</span>
-                                <iconify-icon icon="solar:alt-arrow-down-linear" class="faq-icon text-xl transition-transform duration-300 flex-shrink-0 text-blue-600"></iconify-icon>
-                            </button>
-                            <div class="faq-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
-                                <p class="pb-6 text-sm leading-relaxed text-blue-400">
-                                    I employ a data-driven approach, starting with rigorous spatial and climate data acquisition (GIS/Python), followed by physically based modeling (e.g., WEPP/SWAT+), and culminating in scalable, GPU-accelerated analysis to provide actionable insights for stakeholders.
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-
-            <!-- Education Section -->
-            <section id="education" class="w-full min-h-full flex flex-col justify-center snap-start p-8 lg:p-24 border-t border-blue-800/50">
-                <div class="max-w-4xl">
-                    <h2 class="text-4xl lg:text-5xl font-normal tracking-tight mb-12 text-white">Academic Journey</h2>
-                    
-                    <div class="space-y-6">
-                        <!-- PhD Card -->
-                        <div class="backdrop-blur-md border p-8 lg:p-10 rounded-[2rem] shadow-sm hover:shadow-lg transition-all relative overflow-hidden group bg-black/50 border-blue-800 hover:shadow-blue-800/50">
-                            <div class="absolute top-0 right-0 w-32 h-32 rounded-bl-full -z-10 transition-transform group-hover:scale-110 bg-blue-900"></div>
-                            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-                                <div class="">
-                                    <h3 class="text-4xl font-normal tracking-tight mb-1 text-white">Ph.D. Agricultural &amp; Biosystems Engineering</h3>
-                                    <p class="text-base text-blue-500">Iowa State University, Ames, IA</p>
-                                </div>
-                                <span class="border text-xs px-3 py-1 rounded-full w-max shadow-sm bg-black border-blue-800 text-blue-400">Aug 2023 – Present</span>
-                            </div>
-                            <p class="leading-relaxed text-xl mb-6 text-blue-400">
-                                <span class="text-white">Dissertation:</span> Concurrent, Gridded Implementation of WEPP for Scalable Erosion Modeling Demonstrated in the Upper Mississippi River Basin. Selected at AGU Fall Meeting 2025.
-                            </p>
-                            <div class="grid lg:grid-cols-2 gap-4">
-                                <div class="border p-4 rounded-2xl bg-black/60 border-blue-900">
-                                    <h4 class="text-sm font-normal mb-2 flex items-center gap-2 text-white">
-                                        <iconify-icon icon="solar:server-square-linear" class="text-blue-600"></iconify-icon> X-WEPP Framework
-                                    </h4>
-                                    <p class="text-xs leading-relaxed text-blue-500">Built a national-scale concurrent WEPP model integrating DEM, soils, land cover, and climate data using Python and GPU-based workflows.</p>
-                                </div>
-                                <div class="border p-4 rounded-2xl bg-black/60 border-blue-900">
-                                    <h4 class="text-sm font-normal mb-2 flex items-center gap-2 text-white">
-                                        <iconify-icon icon="solar:cloud-waterdrop-linear" class="text-blue-600"></iconify-icon> Climate Extremes
-                                    </h4>
-                                    <p class="text-xs leading-relaxed text-blue-500">Modeled urban wet-weather performance for Combined Sewer and WWTP Resilience using Benchmark Simulation Model.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="grid lg:grid-cols-2 gap-6">
-                            <!-- MS Card -->
-                            <div class="backdrop-blur-md border p-8 rounded-[2rem] shadow-sm hover:shadow-lg transition-all bg-black/50 border-blue-800 hover:shadow-blue-800/50">
-                                <span class="block text-xs mb-4 text-blue-600">2018 – 2020</span>
-                                <h3 class="text-xl font-normal tracking-tight mb-1 text-white">M.S. Water Resources Engineering</h3>
-                                <p class="text-sm mb-6 text-blue-500">NED University of Engineering &amp; Technology, PK</p>
-                                <div class="text-xs space-y-2 text-blue-400">
-                                    <p><span class="text-blue-200">Thesis:</span> Ninth-Century Earthquake-Induced Landslide Flood Assessment using HEC-RAS.</p>
-                                    <p><span class="text-blue-200">Coursework:</span> Hydro-Climatology, Groundwater, Water Quality, Hydraulic Structures.</p>
-                                </div>
-                            </div>
-
-                            <!-- BS Card -->
-                            <div class="backdrop-blur-md border p-8 rounded-[2rem] shadow-sm hover:shadow-lg transition-all bg-black/50 border-blue-800 hover:shadow-blue-800/50">
-                                <span class="block text-xs mb-4 text-blue-600">2014 – 2017</span>
-                                <h3 class="text-xl font-normal tracking-tight mb-1 text-white">B.S. Civil Engineering</h3>
-                                <p class="text-sm mb-6 text-blue-500">NED University of Engineering &amp; Technology, PK</p>
-                                <div class="text-xs space-y-2 text-blue-400">
-                                    <p><span class="text-blue-200">Final Project:</span> Interoperability between Structural Analysis and BIM Software.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Experience Section -->
-            <section id="experience" class="w-full min-h-full flex flex-col justify-center snap-start p-8 lg:p-24 border-t border-blue-800/50">
-                <div class="max-w-4xl w-full">
-                    <h2 class="text-4xl lg:text-5xl font-normal tracking-tight mb-12 text-white">Professional Experience</h2>
-                    
-                    <div class="relative border-l pl-8 ml-4 space-y-12 border-blue-800">
-                        <div class="relative group">
-                            <div class="absolute -left-[2.5rem] top-1 w-4 h-4 rounded-full border-2 group-hover:border-black transition-colors bg-black border-blue-700"></div>
-                            <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-3">
-                                <h3 class="text-2xl font-normal tracking-tight text-white">Design Engineer</h3>
-                                <span class="hidden sm:block text-blue-700">•</span>
-                                <span class="text-base text-blue-500">EA Consulting</span>
-                            </div>
-                            <div class="text-xs mb-4 font-mono tracking-tight text-blue-600">AUG 2022 — AUG 2023</div>
-                            <ul class="text-sm space-y-2 max-w-2xl text-blue-400">
-                                <li class="flex items-start gap-2">
-                                    <iconify-icon icon="solar:alt-arrow-right-linear" class="mt-0.5 text-blue-600"></iconify-icon>
-                                    Led hydrologic and hydraulic design for rural and urban infrastructure projects.
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <iconify-icon icon="solar:alt-arrow-right-linear" class="mt-0.5 text-blue-600"></iconify-icon>
-                                    Prepared feasibility reports and design proposals for World Bank–funded water projects.
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="relative group">
-                            <div class="absolute -left-[2.5rem] top-1 w-4 h-4 rounded-full border-2 group-hover:border-black transition-colors bg-black border-blue-700"></div>
-                            <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-3">
-                                <h3 class="text-2xl font-normal tracking-tight text-white">Assistant Hydraulic Engineer</h3>
-                                <span class="hidden sm:block text-blue-700">•</span>
-                                <span class="text-base text-blue-500">MM Pakistan</span>
-                            </div>
-                            <div class="text-xs mb-4 font-mono tracking-tight text-blue-600">JAN 2022 — AUG 2022</div>
-                            <ul class="text-sm space-y-2 max-w-2xl text-blue-400">
-                                <li class="flex items-start gap-2">
-                                    <iconify-icon icon="solar:alt-arrow-right-linear" class="mt-0.5 text-blue-600"></iconify-icon>
-                                    Conducted hydraulic modeling and feasibility assessments for the KWSSIP Project and K-IV Augmentation Scheme.
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="relative group">
-                            <div class="absolute -left-[2.5rem] top-1 w-4 h-4 rounded-full border-2 group-hover:border-black transition-colors bg-black border-blue-700"></div>
-                            <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-3">
-                                <h3 class="text-2xl font-normal tracking-tight text-white">Hydrology Engineer</h3>
-                                <span class="hidden sm:block text-blue-700">•</span>
-                                <span class="text-base text-blue-500">A.A. Associates</span>
-                            </div>
-                            <div class="text-xs mb-4 font-mono tracking-tight text-blue-600">2018 — 2022</div>
-                            <ul class="text-sm space-y-2 max-w-2xl text-blue-400">
-                                <li class="flex items-start gap-2">
-                                    <iconify-icon icon="solar:alt-arrow-right-linear" class="mt-0.5 text-blue-600"></iconify-icon>
-                                    Performed hydrologic and hydraulic assessments for roads, bridges, and flood-prone areas.
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <iconify-icon icon="solar:alt-arrow-right-linear" class="mt-0.5 text-blue-600"></iconify-icon>
-                                    Developed floodplain maps and stormwater designs for infrastructure in Sindh Province.
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Skills Section -->
-            <section id="skills" class="w-full min-h-full flex flex-col justify-center snap-start p-8 lg:p-24 border-t border-blue-800/50">
-                <div class="max-w-4xl">
-                    <h2 class="text-4xl lg:text-5xl font-normal tracking-tight mb-12 text-white">Technical Arsenal</h2>
-                    
-                    <div class="grid lg:grid-cols-3 gap-6">
-                        <div class="backdrop-blur-md border p-8 rounded-[2rem] transition-colors shadow-sm bg-black/40 hover:bg-black/60 border-blue-800">
-                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 border shadow-sm bg-blue-900 text-blue-400 border-blue-800">
-                                <iconify-icon icon="solar:cpu-bolt-linear" class="text-2xl"></iconify-icon>
-                            </div>
-                            <h3 class="text-xl font-normal tracking-tight mb-6 text-white">Modeling Tools</h3>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="text-xs px-3 py-1.5 rounded-full shadow-sm bg-white text-black">WEPP</span>
-                                <span class="text-xs px-3 py-1.5 rounded-full shadow-sm bg-white text-black">SWAT+</span>
-                                <span class="border text-xs px-3 py-1.5 rounded-full shadow-sm bg-black border-blue-800 text-blue-300">BSM</span>
-                                <span class="border text-xs px-3 py-1.5 rounded-full shadow-sm bg-black border-blue-800 text-blue-300">HEC-RAS</span>
-                            </div>
-                        </div>
-
-                        <div class="backdrop-blur-md border p-8 rounded-[2rem] transition-colors shadow-sm bg-black/40 hover:bg-black/60 border-blue-800">
-                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 border shadow-sm bg-blue-900 text-blue-400 border-blue-800">
-                                <iconify-icon icon="solar:map-linear" class="text-2xl"></iconify-icon>
-                            </div>
-                            <h3 class="text-xl font-normal tracking-tight mb-6 text-white">Programming</h3>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="text-xs px-3 py-1.5 rounded-full shadow-sm bg-white text-black">Python</span>
-                                <span class="text-xs px-3 py-1.5 rounded-full shadow-sm bg-white text-black">R</span>
-                                <span class="border text-xs px-3 py-1.5 rounded-full shadow-sm bg-black border-blue-800 text-blue-300">ArcGIS Pro</span>
-                                <span class="border text-xs px-3 py-1.5 rounded-full shadow-sm bg-black border-blue-800 text-blue-300">QGIS</span>
-                            </div>
-                        </div>
-
-                        <div class="backdrop-blur-md border p-8 rounded-[2rem] transition-colors shadow-sm bg-black/40 hover:bg-black/60 border-blue-800">
-                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 border shadow-sm bg-blue-900 text-blue-400 border-blue-800">
-                                <iconify-icon icon="solar:pen-new-square-linear" class="text-2xl"></iconify-icon>
-                            </div>
-                            <h3 class="text-xl font-normal tracking-tight mb-6 text-white">Design Software</h3>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="border text-xs px-3 py-1.5 rounded-full shadow-sm bg-black border-blue-800 text-blue-300">WaterGEMS</span>
-                                <span class="border text-xs px-3 py-1.5 rounded-full shadow-sm bg-black border-blue-800 text-blue-300">AutoCAD Civil 3D</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Contact Section -->
-            <section id="contact" class="w-full min-h-full flex flex-col justify-center snap-start p-8 lg:p-24 border-t border-blue-800/50">
-                <div class="max-w-4xl w-full mx-auto">
-                    <h2 class="text-4xl lg:text-5xl font-normal tracking-tight mb-4 text-white">Get in Touch</h2>
-                    <p class="text-blue-500 mb-12 text-lg">Reach out for collaborations, inquiries, or just to say hello.</p>
-                    
-                    <div class="backdrop-blur-md border rounded-[2rem] p-8 lg:p-12 shadow-sm bg-black/40 border-blue-800">
-                        <form id="contact-form" class="space-y-6">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div class="space-y-2">
-                                    <label class="text-xs ml-1 text-blue-400">First Name</label>
-                                    <input type="text" required="" class="w-full border rounded-xl px-4 py-3 text-sm placeholder-blue-800 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all bg-black/60 border-blue-800 text-white" placeholder="Jane">
-                                </div>
-                                <div class="space-y-2">
-                                    <label class="text-xs ml-1 text-blue-400">Last Name</label>
-                                    <input type="text" required="" class="w-full border rounded-xl px-4 py-3 text-sm placeholder-blue-800 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all bg-black/60 border-blue-800 text-white" placeholder="Doe">
-                                </div>
-                            </div>
-                            <div class="space-y-2">
-                                <label class="text-xs ml-1 text-blue-400">Email Address</label>
-                                <input type="email" required="" class="w-full border rounded-xl px-4 py-3 text-sm placeholder-blue-800 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all invalid:[&amp;:not(:placeholder-shown):not(:focus)]:border-cyan-500/50 bg-black/60 border-blue-800 text-white" placeholder="jane@example.com">
-                            </div>
-                            <div class="space-y-2">
-                                <label class="text-xs ml-1 text-blue-400">Message</label>
-                                <textarea required="" rows="4" class="w-full border rounded-xl px-4 py-3 text-sm placeholder-blue-800 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all resize-none bg-black/60 border-blue-800 text-white" placeholder="How can I help you?"></textarea>
-                            </div>
-                            <button type="submit" id="contact-submit" class="w-full py-4 rounded-xl font-normal tracking-tight transition-colors flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed bg-white text-black hover:bg-blue-200">
-                                <span>Send Message</span>
-                                <iconify-icon icon="solar:plain-2-linear" stroke-width="1.5" class="text-lg group-hover:translate-x-1 transition-transform"></iconify-icon>
-                            </button>
-                        </form>
-                        
-                        <!-- Success State (Hidden by default) -->
-                        <div id="form-success" class="hidden text-center py-12 flex-col items-center justify-center space-y-4 animate-message">
-                            <div class="w-16 h-16 rounded-full border border-blue-500 flex items-center justify-center mx-auto mb-2 bg-blue-900/30 text-blue-400">
-                                <iconify-icon icon="solar:check-circle-linear" class="text-3xl"></iconify-icon>
-                            </div>
-                            <h3 class="text-2xl font-normal tracking-tight text-white">Message Sent!</h3>
-                            <p class="text-blue-500 text-sm">Thank you for reaching out. I'll get back to you as soon as possible.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Bottom padding -->
-                <div class="h-[20vh] flex-shrink-0"></div>
-            </section>
-        </main>
-    </div>
-
-    <!-- Interactive Scripts -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            // --- AI Chat Logic ---
-            const chatForm = document.getElementById('chat-form');
-            const chatInput = document.getElementById('chat-input');
-            const chatSubmit = document.getElementById('chat-submit');
-            const chatMessages = document.getElementById('chat-messages');
-            const typingIndicator = document.getElementById('typing-indicator');
-
-            // Auto-resize input
-            chatInput.addEventListener('input', function() {
-                this.style.height = 'auto';
-                this.style.height = (this.scrollHeight) + 'px';
-                chatSubmit.disabled = this.value.trim() === '';
-            });
-
-            // Handle Enter key (allow Shift+Enter for newline)
-            chatInput.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    if (this.value.trim() !== '') chatForm.dispatchEvent(new Event('submit'));
-                }
-            });
-
-            function generateBotResponse(input) {
-                const text = input.toLowerCase();
-                
-                if (text.match(/education|university|degree|phd|study|masters|bachelors/)) {
-                    return "I am pursuing a Ph.D. in Agricultural & Biosystems Engineering at Iowa State University. I also hold an M.S. in Water Resources Engineering and a B.S. in Civil Engineering from NED University.";
-                }
-                if (text.match(/experience|work|job|career|company/)) {
-                    return "I have over 5 years of professional experience as a Hydrologic and Hydraulic Engineer. I've worked at EA Consulting, MM Pakistan, and A.A. Associates before starting my Ph.D.";
-                }
-                if (text.match(/project|research|dissertation|wepp|thesis/)) {
-                    return "My current Ph.D. research focuses on the concurrent, gridded implementation of WEPP for scalable erosion modeling in the Upper Mississippi River Basin. Previously, I assessed earthquake-induced landslide floods for my MS thesis.";
-                }
-                if (text.match(/skill|tech|tool|software|program|language/)) {
-                    return "My technical stack includes modeling tools (WEPP, SWAT+, HEC-RAS, BSM), programming languages (Python, R), and GIS spatial analysis platforms (ArcGIS Pro, Google Earth Engine).";
-                }
-                if (text.match(/service|offer|collaborate|hire/)) {
-                    return "I am available for research collaborations focused on watershed modeling, erosion assessment, and developing data-driven climate resilience frameworks.";
-                }
-                if (text.match(/contact|email|phone|reach|touch/)) {
-                    return "You can reach me via email at mateeq@iastate.edu or use the Contact form at the bottom of this page.";
-                }
-                if (text.match(/hi|hello|hey|greetings/)) {
-                    return "Hello! You can ask me about Muntaha's background, education, experience, skills, or how to contact her.";
-                }
-                
-                return "I don't see that information listed here, but feel free to contact me directly using the form at the bottom of the page.";
-            }
-
-            function appendMessage(content, isUser) {
-                const wrapper = document.createElement('div');
-                wrapper.className = `flex gap-4 max-w-[85%] animate-message ${isUser ? 'ml-auto flex-row-reverse' : ''}`;
-                
-                const avatar = document.createElement('div');
-                avatar.className = `w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-xs ${isUser ? 'bg-sky-800 text-white' : 'bg-white text-black'}`;
-                avatar.textContent = isUser ? 'You' : 'AI';
-
-                const bubble = document.createElement('div');
-                bubble.className = `border border-sky-800 rounded-2xl p-4 text-sm leading-relaxed ${isUser ? 'bg-sky-900/40 text-white rounded-tr-sm' : 'bg-black/60 text-sky-100 rounded-tl-sm'}`;
-                bubble.textContent = content;
-
-                wrapper.appendChild(avatar);
-                wrapper.appendChild(bubble);
-                chatMessages.appendChild(wrapper);
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-            }
-
-            chatForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const userText = chatInput.value.trim();
-                if (!userText) return;
-
-                // Append user msg
-                appendMessage(userText, true);
-                
-                // Reset input
-                chatInput.value = '';
-                chatInput.style.height = 'auto';
-                chatSubmit.disabled = true;
-
-                // Show typing indicator
-                typingIndicator.classList.remove('hidden');
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-
-                // Simulate bot delay
-                setTimeout(() => {
-                    typingIndicator.classList.add('hidden');
-                    const response = generateBotResponse(userText);
-                    appendMessage(response, false);
-                }, 1200 + Math.random() * 800);
-            });
-
-
-            // --- FAQ Accordion Logic ---
-            const faqButtons = document.querySelectorAll('.faq-button');
-            faqButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const content = button.nextElementSibling;
-                    const icon = button.querySelector('.faq-icon');
-                    const isOpen = content.style.maxHeight;
-
-                    // Close all
-                    document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = null);
-                    document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
-
-                    // Open target if wasn't open
-                    if (!isOpen) {
-                        content.style.maxHeight = content.scrollHeight + "px";
-                        icon.style.transform = 'rotate(180deg)';
-                    }
-                });
-            });
-
-
-            // --- Contact Form Logic ---
-            const contactForm = document.getElementById('contact-form');
-            const formSuccess = document.getElementById('form-success');
-            const contactSubmitBtn = document.getElementById('contact-submit');
-
-            contactForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                contactSubmitBtn.disabled = true;
-                contactSubmitBtn.innerHTML = '<iconify-icon icon="solar:spinner-linear" class="animate-spin text-xl"></iconify-icon> Sending...';
-                
-                // Simulate network request
-                setTimeout(() => {
-                    contactForm.classList.add('hidden');
-                    formSuccess.classList.remove('hidden');
-                }, 1500);
-            });
-
-        });
-    </script>
-</body></html>
+                                </button></div></div></div></section></main></div></body></html>
